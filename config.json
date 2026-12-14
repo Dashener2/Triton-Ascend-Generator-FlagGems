@@ -6,7 +6,9 @@
   "runtime": {
     "auto_start_container": false,
     "require_npu_preflight": true,
-    "allow_host_fallback": false
+    "allow_host_fallback": false,
+    "existing_container_preferred": true,
+    "container_image": "flagrt/ascend-operator-runtime:2.0.0-flagtree3.5-routeA-cann9.0-py311-torch2.10-arm64"
   },
   "artifacts": {
     "root": "intake/cases",

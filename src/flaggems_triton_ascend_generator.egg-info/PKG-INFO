@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: flaggems-triton-ascend-generator
+Version: 0.1.0
+Summary: FlagGems-compatible Triton-Ascend operator generation and intake validation
+Requires-Python: >=3.8

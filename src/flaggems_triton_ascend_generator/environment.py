@@ -47,6 +47,16 @@ def discover() -> Dict[str, Any]:
             result["docker_images"] = [line for line in proc.stdout.splitlines() if line][:100]
         except Exception as exc:
             result["docker_images"] = {"error": str(exc)}
+        try:
+            proc = subprocess.run(
+                [docker, "ps", "--format", "{{.Names}}\t{{.Image}}"],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            result["docker_containers"] = [line for line in proc.stdout.splitlines() if line][:100]
+        except Exception as exc:
+            result["docker_containers"] = {"error": str(exc)}
     npu_smi = result["commands"]["npu-smi"]
     if npu_smi != "missing":
         try:

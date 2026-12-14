@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+src/flaggems_triton_ascend_generator/__init__.py
+src/flaggems_triton_ascend_generator/__main__.py
+src/flaggems_triton_ascend_generator/cli.py
+src/flaggems_triton_ascend_generator/container.py
+src/flaggems_triton_ascend_generator/environment.py
+src/flaggems_triton_ascend_generator/models.py
+src/flaggems_triton_ascend_generator/scaffold.py
+src/flaggems_triton_ascend_generator/validator.py
+src/flaggems_triton_ascend_generator.egg-info/PKG-INFO
+src/flaggems_triton_ascend_generator.egg-info/SOURCES.txt
+src/flaggems_triton_ascend_generator.egg-info/dependency_links.txt
+src/flaggems_triton_ascend_generator.egg-info/entry_points.txt
+src/flaggems_triton_ascend_generator.egg-info/top_level.txt
+tests/test_plugin.py

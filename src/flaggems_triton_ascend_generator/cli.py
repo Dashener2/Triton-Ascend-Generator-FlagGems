@@ -5,7 +5,7 @@ from pathlib import Path
 from .environment import print_discovery
 from .scaffold import scaffold
 from .validator import validate_case, write_report
-from .container import run_in_container
+from .container import exec_in_container, run_in_container
 
 
 def main(argv=None) -> None:
@@ -22,10 +22,11 @@ def main(argv=None) -> None:
     make.add_argument("--output", type=Path, required=True)
 
     container = sub.add_parser("container", help="run a command in an explicit Docker image")
-    container.add_argument("--image", required=True)
+    container.add_argument("--image", help="Docker image; required unless --existing is used")
     container.add_argument("--case", type=Path, required=True)
     container.add_argument("--device", help="optional host device path, e.g. /dev/davinci0")
     container.add_argument("--dry-run", action="store_true")
+    container.add_argument("--existing", help="reuse an already-running NPU container instead of docker run")
     container.add_argument("container_command", nargs=argparse.REMAINDER)
 
     validate = sub.add_parser("validate", help="validate a FlagOS-OP intake case")
@@ -41,6 +42,10 @@ def main(argv=None) -> None:
         if not args.container_command:
             parser.error("container requires a command after --")
         command = args.container_command[1:] if args.container_command[0] == "--" else args.container_command
+        if args.existing:
+            raise SystemExit(exec_in_container(args.existing, command))
+        if not args.image:
+            parser.error("container requires --image unless --existing is used")
         raise SystemExit(run_in_container(args.image, command, args.case, args.device, args.dry_run))
     elif args.command == "validate":
         report = validate_case(args.case)

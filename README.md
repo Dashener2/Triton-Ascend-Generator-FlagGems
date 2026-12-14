@@ -61,6 +61,15 @@ python3 -m flaggems_triton_ascend_generator container \
 
 The plugin does not select or start a container automatically. Image selection is part of the recorded device profile and must be explicit.
 
+If a compatible NPU container is already running, reuse it instead of starting a second container:
+
+```bash
+python3 -m flaggems_triton_ascend_generator container \
+  --existing npu-eval \
+  --case intake/cases/atanh -- \
+  python3 -c "import torch, torch_npu, triton; print(torch.npu.is_available())"
+```
+
 The validator is intentionally usable without PyTorch, Triton, or `jsonschema`; runtime checks become explicit `blocked` evidence when dependencies are absent.
 
 ## Contract
