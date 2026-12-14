@@ -1,2 +1,0 @@
-[console_scripts]
-flaggems-triton-ascend = flaggems_triton_ascend_generator.__main__:main

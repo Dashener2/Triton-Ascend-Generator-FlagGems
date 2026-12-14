@@ -11,5 +11,6 @@ status: `blocked`
 | kernel.triton | pass | 1 @triton.jit function(s) |
 | flaggems.pointwise_dynamic | pass | pointwise_dynamic present |
 | flaggems.unary_autograd | pass | unary_autograd present |
+| flaggems.tl_extra_shim | pass | tl_extra_shim present |
 | reference.entry | pass | atanh_reference |
 | runtime | blocked | torch, torch_npu, and triton are required for runtime validation |
