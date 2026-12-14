@@ -1,0 +1,49 @@
+import argparse
+import json
+from pathlib import Path
+
+from .environment import print_discovery
+from .scaffold import scaffold
+from .validator import validate_case, write_report
+from .container import run_in_container
+
+
+def main(argv=None) -> None:
+    parser = argparse.ArgumentParser(prog="flaggems-triton-ascend")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    env = sub.add_parser("env", help="discover usable Python/CANN/container environments")
+    env.add_argument("--json", action="store_true", dest="as_json")
+
+    make = sub.add_parser("scaffold", help="create a FlagOS-OP intake case")
+    make.add_argument("--name", required=True)
+    make.add_argument("--kernel", type=Path, required=True)
+    make.add_argument("--reference", type=Path, required=True)
+    make.add_argument("--output", type=Path, required=True)
+
+    container = sub.add_parser("container", help="run a command in an explicit Docker image")
+    container.add_argument("--image", required=True)
+    container.add_argument("--case", type=Path, required=True)
+    container.add_argument("--device", help="optional host device path, e.g. /dev/davinci0")
+    container.add_argument("--dry-run", action="store_true")
+    container.add_argument("container_command", nargs=argparse.REMAINDER)
+
+    validate = sub.add_parser("validate", help="validate a FlagOS-OP intake case")
+    validate.add_argument("case", type=Path)
+
+    args = parser.parse_args(argv)
+    if args.command == "env":
+        print_discovery(args.as_json)
+    elif args.command == "scaffold":
+        scaffold(args.name, args.kernel, args.reference, args.output)
+        print("created %s" % args.output)
+    elif args.command == "container":
+        if not args.container_command:
+            parser.error("container requires a command after --")
+        command = args.container_command[1:] if args.container_command[0] == "--" else args.container_command
+        raise SystemExit(run_in_container(args.image, command, args.case, args.device, args.dry_run))
+    elif args.command == "validate":
+        report = validate_case(args.case)
+        write_report(report, args.case)
+        print(json.dumps(report.as_dict(), indent=2, sort_keys=True))
+        raise SystemExit(0 if report.status == "pass" else 2)

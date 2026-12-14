@@ -1,0 +1,13 @@
+{
+  "name": "flaggems-triton-ascend-generator",
+  "version": "0.1.0",
+  "description": "Generate and validate FlagGems-compatible Triton-Ascend operator intake cases.",
+  "entrypoint": "python3 -m flaggems_triton_ascend_generator",
+  "target": {
+    "framework": "flaggems",
+    "dsl": "triton_ascend",
+    "routes": ["a1", "a2"],
+    "levels": ["kernel", "op", "framework"]
+  },
+  "artifacts": ["manifest.json", "kernel.py", "reference.py", "report.json", "report.md"]
+}

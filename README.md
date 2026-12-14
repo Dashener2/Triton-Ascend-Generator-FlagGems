@@ -1,0 +1,51 @@
+# FlagGems Triton-Ascend Generator
+
+This is an independent plugin built around the FlagGems operator shape and the FlagOS-OP intake contract. It does not call KernelGen MCP. It prepares a reproducible intake case, validates the machine-readable contract, performs static Triton/FlagGems checks, and leaves hardware execution to a configured Ascend environment.
+
+## Design boundary
+
+- FlagGems compatibility is represented by `manifest.json`, an operator entrypoint, and an optional registration module.
+- FlagOS-OP intake is the interchange format: `intake/cases/<name>/manifest.json`, `kernel.py`, and `reference.py`.
+- Triton-Ascend compilation, accuracy, sentinel, and performance are runtime gates. The plugin reports `blocked` when the environment is unavailable and never fabricates measurements.
+- Generation is provider-neutral. A future LLM provider writes a kernel candidate; this plugin validates, wraps, and iterates the candidate.
+
+## Usage
+
+Create a case from a kernel and reference:
+
+```bash
+python3 -m flaggems_triton_ascend_generator scaffold \
+  --name atanh \
+  --kernel path/to/kernel.py \
+  --reference path/to/reference.py \
+  --output intake/cases/atanh
+```
+
+Validate the case:
+
+```bash
+python3 -m flaggems_triton_ascend_generator validate intake/cases/atanh
+```
+
+Run environment discovery:
+
+```bash
+python3 -m flaggems_triton_ascend_generator env --json
+```
+
+Run a command in an explicitly selected Ascend image. The case directory is mounted at `/workspace`; `--dry-run` prints the exact command without starting a container:
+
+```bash
+python3 -m flaggems_triton_ascend_generator container \
+  --image flagrt/ascend-operator-runtime:2.0.0-flagtree3.5-routeA-cann9.0-py311-torch2.10-arm64 \
+  --case intake/cases/atanh \
+  --dry-run -- python3 -m pytest
+```
+
+The plugin does not select or start a container automatically. Image selection is part of the recorded device profile and must be explicit.
+
+The validator is intentionally usable without PyTorch, Triton, or `jsonschema`; runtime checks become explicit `blocked` evidence when dependencies are absent.
+
+## Contract
+
+The generated intake manifest follows `FlagOS-OP/intake/manifest.schema.json`: source, semantic op, kernel/reference entrypoints, reproducible inputs, dtype-specific tolerance, perf settings, framework route, and target levels.

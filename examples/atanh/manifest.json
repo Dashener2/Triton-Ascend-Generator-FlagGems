@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "name": "atanh",
+  "source": "manual",
+  "source_detail": "FlagGems atanh semantic shape, Triton-Ascend candidate",
+  "op": "atanh",
+  "expect": "ok",
+  "kernel": {"module": "kernel.py", "entry": "atanh"},
+  "reference": {"module": "reference.py", "entry": "atanh_reference"},
+  "inputs": [
+    {"name": "tail_fp32", "shape": [257], "dtype": "float32", "seed": 17},
+    {"name": "tail_fp16", "shape": [4097], "dtype": "float16", "seed": 19},
+    {"name": "tail_bf16", "shape": [5000], "dtype": "bfloat16", "seed": 23}
+  ],
+  "tolerance": {"max_abs_err": 0.00001},
+  "perf": {"shape": [8192, 8192], "dtype": "bfloat16", "warmup": 20, "iters": 100},
+  "framework": {"a1": {"aten_op": "aten.atanh"}},
+  "targets": {"routes": ["a1"], "levels": ["kernel", "op", "framework"]},
+  "device": {"profiles": ["ascend910"], "note": "Use an actual locked device profile at runtime."}
+}

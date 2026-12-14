@@ -1,0 +1,117 @@
+{
+  "case": "atanh",
+  "checks": [
+    {
+      "details": {},
+      "message": "required intake fields present",
+      "name": "manifest.required",
+      "status": "pass"
+    },
+    {
+      "details": {},
+      "message": "3 reproducible inputs",
+      "name": "manifest.inputs",
+      "status": "pass"
+    },
+    {
+      "details": {},
+      "message": "tolerance declared",
+      "name": "manifest.tolerance",
+      "status": "pass"
+    },
+    {
+      "details": {},
+      "message": "atanh",
+      "name": "kernel.entry",
+      "status": "pass"
+    },
+    {
+      "details": {},
+      "message": "1 @triton.jit function(s)",
+      "name": "kernel.triton",
+      "status": "pass"
+    },
+    {
+      "details": {},
+      "message": "pointwise_dynamic present",
+      "name": "flaggems.pointwise_dynamic",
+      "status": "pass"
+    },
+    {
+      "details": {},
+      "message": "unary_autograd present",
+      "name": "flaggems.unary_autograd",
+      "status": "pass"
+    },
+    {
+      "details": {},
+      "message": "atanh_reference",
+      "name": "reference.entry",
+      "status": "pass"
+    },
+    {
+      "details": {},
+      "message": "torch, torch_npu, and triton are required for runtime validation",
+      "name": "runtime",
+      "status": "blocked"
+    }
+  ],
+  "environment": {
+    "commands": {
+      "conda": "missing",
+      "docker": "/usr/bin/docker",
+      "npu-smi": "/usr/local/bin/npu-smi",
+      "podman": "missing"
+    },
+    "docker_images": [
+      "427top5-rec-ascend:v1.0",
+      "flagrt-local/lianzhongyou-comm:1203-910c",
+      "flagscale-last:adrec3",
+      "<none>:<none>",
+      "<none>:<none>",
+      "top5/adrec-npu:20261130b",
+      "top5/adrec-npu:20261130",
+      "flagscale-sar-dev:parity",
+      "<none>:<none>",
+      "<none>:<none>",
+      "top5/adrec-npu:20261127",
+      "swr.cn-south-1.myhuaweicloud.com/ascendhub/indexsdk:26.2.0-cann9.2.0-a3-ubuntu22.04-py3.12",
+      "quay.io/ascend/sglang:v0.5.22-cann9.1.0-a3",
+      "flagrt/ascend-operator-runtime-comm:2.0.0-flagtree3.5-routeA-cann9.0-py311-torch2.10-flagcx0.13.0g4e0e0cb-arm64",
+      "flagrt/ascend-operator-runtime:2.0.0-flagtree3.5-routeA-cann9.0-py311-torch2.10-arm64",
+      "flagperf/inference-ascend:p1-pinned-1147704d",
+      "quay.io/ascend/sglang:<none>",
+      "quay.io/ascend/sglang:main-cann9.0.0-a3",
+      "swr.cn-south-1.myhuaweicloud.com/ascendhub/indexsdk:26.1.0-cann9.1.0-a3-ubuntu22.04-py3.12",
+      "quay.io/ascend/vllm-ascend:v0.23.0-a3",
+      "harbor.baai.ac.cn/flagtree/flagtree-ascend3.5-910c-py311-cann9.0.0-ubuntu22.04-aarch64:202608-torch2.10.0-vllm0.20.2",
+      "quay.io/ascend/sglang:cann9.0.0-a3-v0.5.16",
+      "quay.io/ascend/vllm-ascend:v0.20.2rc1-a3",
+      "<none>:<none>"
+    ],
+    "env": {},
+    "modules": {
+      "torch": {
+        "available": false,
+        "version": "missing: ModuleNotFoundError"
+      },
+      "torch_npu": {
+        "available": false,
+        "version": "missing: ModuleNotFoundError"
+      },
+      "triton": {
+        "available": false,
+        "version": "missing: ModuleNotFoundError"
+      }
+    },
+    "npu_smi": {
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "+------------------------------------------------------------------------------------------------------------------+\n| npu-smi 26.1.1                              Version: 26.1.1                                                      |\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |\n| Chip  Phy-ID              | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |\n+===========================+===============+======================================================================+\n| 0     Ascend910           | OK            | 160.2                32                      0    / 0                |\n| 0     0                   | 0000:9D:00.0  | 0                    0    / 0                6592 / 65536            |\n+------------------------------------------------------------------------------------------------------------------+\n| 0     Ascend910           | OK            | -                    32                      0    / 0                |\n| 1     1                   | 0000:9F:00.0  | 0                    0    / 0                2892 / 65536            |\n+===========================+===============+======================================================================+\n| 1     Ascend910           | OK            | 161.4                31                      0    / 0                |\n| 0     2                   | 0000:99:00.0  | 0                    0    / 0                3132 / 65536            |\n+------------------------------------------------------------------------------------------------------------------+\n| 1     Ascend910           | OK            | -                    30                      0    / 0                |\n| 1     3                   | 0000:9B:00.0  | 0                    0    / 0                2882 / 65536            |\n+===========================+===============+======================================================================+\n| 2     Ascend910           | OK            | 156.1                32                      0    / 0                |\n| 0     4                   | 0000:95:00.0  | 0                    0    / 0                3129 / 65536            |\n+------------------------------------------------------------------------------------------------------------------+\n| 2     Ascend910           | OK            | -                    31                      0    / 0                |\n| 1     5                   | 0000:97:00.0  | 0                    0    / 0                2890 / 65536            |\n+===========================+===============+======================================================================+\n| 3     Ascend910           | OK            | 159.5                32                      0    / 0                |\n| 0     6                   | 0000:91:00.0  | 0                    0    / 0                3109 / 65536            |\n+------------------------------------------------------------------------------------------------------------------+\n| 3     Ascend910           | OK            | -                    32                      0    / 0                |\n| 1     7                   | 0000:93:00.0  | 0                    0    / 0                2888 / 65536            |\n+===========================+===============+======================================================================+\n| 4     Ascend910           | OK            | 155.8                31                      0    / 0                |\n| 0     8                   | 0000:8D:00.0  | 0                    0    / 0                3119 / 65536            |\n+------------------------------------------------------------------------------------------------------------------+\n| 4     Ascend910           | OK            | -                    31                      0    / 0                |\n| 1     9             "
+    },
+    "python": "/usr/bin/python3",
+    "python_version": "3.9.9",
+    "runtime_ready": false
+  },
+  "status": "blocked"
+}
