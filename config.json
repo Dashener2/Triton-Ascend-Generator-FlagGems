@@ -1,0 +1,16 @@
+{
+  "framework": "flaggems",
+  "dsl": "triton_ascend",
+  "default_route": "a1",
+  "default_evidence_level": "kernel",
+  "runtime": {
+    "auto_start_container": false,
+    "require_npu_preflight": true,
+    "allow_host_fallback": false
+  },
+  "artifacts": {
+    "root": "intake/cases",
+    "preserve_source": true,
+    "preserve_attempts": true
+  }
+}

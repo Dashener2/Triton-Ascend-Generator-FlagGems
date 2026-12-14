@@ -1,6 +1,6 @@
 # FlagGems Triton-Ascend Generator
 
-This is an independent plugin built around the FlagGems operator shape and the FlagOS-OP intake contract. It does not call KernelGen MCP. It prepares a reproducible intake case, validates the machine-readable contract, performs static Triton/FlagGems checks, and leaves hardware execution to a configured Ascend environment.
+This is an independent Agent plugin built around the FlagGems operator shape and the FlagOS-OP intake contract. It does not call KernelGen MCP. An installed `AGENTS.md` and `SKILL.md` teach OpenCode, Codex, Claude-compatible Agents, and similar clients how to interpret natural-language migration requests; the bundled CLI provides deterministic intake, static checks, environment discovery, and runtime execution.
 
 ## Design boundary
 
@@ -9,7 +9,24 @@ This is an independent plugin built around the FlagGems operator shape and the F
 - Triton-Ascend compilation, accuracy, sentinel, and performance are runtime gates. The plugin reports `blocked` when the environment is unavailable and never fabricates measurements.
 - Generation is provider-neutral. A future LLM provider writes a kernel candidate; this plugin validates, wraps, and iterates the candidate.
 
-## Usage
+## Install Into An Agent Project
+
+```bash
+bash init.sh project opencode /absolute/path/to/project
+bash init.sh project codex /absolute/path/to/project
+bash init.sh project claude /absolute/path/to/project
+```
+
+Restart the Agent client after installing. Then ask naturally:
+
+```text
+把 gpu_kernel.py 迁移成符合 FlagGems 规范的 Triton-Ascend 算子，
+参考实现是 reference.py，目标走 A1，并在 Ascend 容器中验证。
+```
+
+The Agent should create and preserve `source_nvidia.py`, generate `kernel.py`, write `migration_plan.md`, scaffold the FlagOS-OP manifest, and run the validator/runtime gates.
+
+## CLI Usage
 
 Create a case from a kernel and reference:
 

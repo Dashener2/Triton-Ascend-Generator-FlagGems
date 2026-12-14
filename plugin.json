@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Generate and validate FlagGems-compatible Triton-Ascend operator intake cases.",
   "entrypoint": "python3 -m flaggems_triton_ascend_generator",
+  "installer": "bash init.sh project <tool> <project-dir>",
+  "agent_instructions": "AGENTS.md",
+  "skills": ["skills/flaggems-triton-ascend/SKILL.md"],
+  "reference_implementations": [
+    "https://github.com/flagos-ai/FlagGems",
+    "https://github.com/FLAG-OP/FlagOS-OP",
+    "https://gitcode.com/cann/cannbot"
+  ],
   "target": {
     "framework": "flaggems",
     "dsl": "triton_ascend",
