@@ -1,0 +1,13 @@
+{
+  "dataset": "KernelGenBench-aten",
+  "operators": [
+    "add", "sub", "div", "mul", "neg", "sin", "cos", "silu", "rsqrt",
+    "floor", "floor_divide", "square", "pow", "mean", "sum", "amin", "softmax", "matmul", "mm",
+    "bmm", "linear", "contiguous", "clone", "reshape", "expand", "expand_as", "gather", "scatter",
+    "index_select", "select", "stack", "cat", "masked_fill_", "index_put_", "cumsum",
+    "argmax", "sort", "special_entr", "logit", "binary_cross_entropy_with_logits"
+  ],
+  "methods": ["plugin", "bare", "kernelgen"],
+  "target_platform": "ascend",
+  "evidence_policy": "generation_and_runtime_separate"
+}

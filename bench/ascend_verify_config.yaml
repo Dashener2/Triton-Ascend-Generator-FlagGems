@@ -1,0 +1,2 @@
+test_modules:
+  KernelGenBench-aten: /workspace/Triton-Ascend-Generator-FlagGems/bench/ascend_test_ops.py
