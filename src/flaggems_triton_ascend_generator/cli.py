@@ -32,7 +32,23 @@ def main(argv=None) -> None:
     validate = sub.add_parser("validate", help="validate a FlagOS-OP intake case")
     validate.add_argument("case", type=Path)
 
+    tune = sub.add_parser('optimize', help='Verify, benchmark and select Ascend candidates')
+    tune.add_argument('case', type=Path)
+    tune.add_argument('--output', type=Path, required=True)
+    tune.add_argument('--candidate', type=Path, action='append', default=[])
+    tune.add_argument('--target', type=float, default=1.0)
+    tune.add_argument('--policy', choices=['geometric_mean', 'each_required_case'], default='geometric_mean')
+    tune.add_argument('--evaluator', type=Path, help='CANNBot evaluate_performance.py')
+    tune.add_argument('--timeout', type=int, default=300)
+    tune.add_argument('--no-scale', action='store_true')
+    tune.add_argument('--device', type=int, default=0)
     args = parser.parse_args(argv)
+    if args.command == 'optimize':
+        from .optimize import optimize
+        try:
+            raise SystemExit(optimize(args))
+        except (ValueError, OSError, KeyError) as exc:
+            parser.error(str(exc))
     if args.command == "env":
         print_discovery(args.as_json)
     elif args.command == "scaffold":

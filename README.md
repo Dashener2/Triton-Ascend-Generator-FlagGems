@@ -28,6 +28,18 @@ The Agent should create and preserve `source_nvidia.py`, generate `kernel.py`, w
 
 ## CLI Usage
 
+Inside the selected Ascend container, from the repo root:
+
+```bash
+PYTHONPATH=src:$PYTHONPATH python3 -m flaggems_triton_ascend_generator optimize examples/atanh --output runs/atanh-01 --target 1.0
+```
+
+`optimize` runs standalone, out-of-place tensor forwards in isolated processes (default timeout 300s per trial). It requires the Ascend `NPULauncher` interface. Supply extra structural variants with repeated `--candidate FILE`. It scans supported host block assignments and FlagGems dataclass tile configurations; `--no-scale` disables scanning. The host Agent handles structural rewrites via the [Skill](skills/flaggems-triton-ascend/SKILL.md).
+
+`inputs` describes positional arguments, not separate cases. Optional `matrix.json` is a list of such lists, with optional `values` and `transpose` on tensors. Include every required performance shape in the matrix; without it unary `perf.shape` is appended automatically. The reference is timed directly, so use native PyTorch for a native ratio. Four alternating synchronized batches measure end-to-end latency including wrapper and launcher instrumentation, not profiler kernel time.
+
+Use `--evaluator /path/to/triton-op-generator/workflows/evaluate_performance.py` to run the installed CANNBot scorer, or use the built-in geometric mean / `--policy each_required_case` minimum. Inspect `summary.json` for `target_reached` even on exit 0. `best.py` is rechecked and may be the unchanged baseline. Each `iter_*` retains source, logs and successful gate evidence. These direct forward checks do not certify ATen dispatch, backward or consumer integration.
+
 Create a case from a kernel and reference:
 
 ```bash

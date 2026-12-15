@@ -23,7 +23,8 @@ def build(source: Path, output: Path) -> None:
         "# This is a local derivative; upstream KernelGenBench is unchanged.\n"
     )
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(header + text, encoding="utf-8")
+    guard = Path(__file__).with_name('ascend_register.py').read_text(encoding='utf-8')
+    output.write_text(header + guard + '\ninstall_ascend_register()\n' + text, encoding="utf-8")
 
 
 def main() -> None:

@@ -17,6 +17,8 @@ This workflow is independent of KernelGen MCP. Do not call KernelGen MCP merely 
 
 ## Required phases
 
+For generation or tuning load `flaggems-triton-ascend` and execute its Performance loop after the static gate. Preserve the original baseline and report `target_reached` separately from verification.
+
 1. **Input analysis**: identify the PyTorch semantic reference, source NVIDIA kernel, operator signature, dtypes, shapes, layout, route (A1/A2), and device profile.
 2. **Environment discovery**: run `python3 -m flaggems_triton_ascend_generator env --json`. Use the current environment only when `runtime_ready=true`; otherwise select an explicit compatible Docker image and record it.
 3. **Migration design**: inspect CUDA-only launch metadata, layouts, warp assumptions, atomics, math intrinsics, device guards, and dtype promotion. Write `migration_plan.md` before implementation.

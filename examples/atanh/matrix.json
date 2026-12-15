@@ -1,0 +1,8 @@
+[
+  [{"name":"fp16_tail","shape":[4097],"dtype":"float16","seed":19}],
+  [{"name":"bf16_tail","shape":[5000],"dtype":"bfloat16","seed":23}],
+  [{"name":"fp32_tail","shape":[257],"dtype":"float32","seed":17}],
+  [{"name":"fp32_boundary","shape":[13],"dtype":"float32","seed":29,"values":[-2,-1,-0.9999,-0.5,-1e-8,-0.0,0.0,1e-8,0.5,0.9999,1,2,3]}],
+  [{"name":"transpose","shape":[257,32],"dtype":"float32","transpose":true}],
+  [{"name":"perf","shape":[8192,8192],"dtype":"bfloat16","seed":19,"scale":0.2}]
+]

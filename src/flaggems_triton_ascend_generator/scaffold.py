@@ -32,7 +32,12 @@ def scaffold(name: str, kernel: Path, reference: Path, output: Path) -> None:
     output.mkdir(parents=True, exist_ok=False)
     shutil.copy2(kernel, output / "kernel.py")
     shutil.copy2(reference, output / "reference.py")
-    (output / "manifest.json").write_text(json.dumps(_manifest(name), indent=2) + "\n", encoding="utf-8")
+    manifest = _manifest(name)
+    groups = [[spec] for spec in manifest['inputs']]
+    manifest['inputs'] = groups[0]
+    groups.append([dict(name='x', shape=manifest['perf']['shape'], dtype=manifest['perf']['dtype'], seed=42)])
+    (output / 'matrix.json').write_text(json.dumps(groups, indent=2) + '\n', encoding='utf-8')
+    (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     (output / "README.md").write_text(
         "# %s\n\nThis is a FlagGems/FlagOS-OP intake case. Run the plugin validator before runtime tests.\n" % name,
         encoding="utf-8",

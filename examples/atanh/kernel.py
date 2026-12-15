@@ -3,7 +3,6 @@ import triton.language as tl
 
 from flag_gems.utils import tl_extra_shim
 from flag_gems.utils import pointwise_dynamic
-from flag_gems.utils._atanh_autograd import unary_autograd
 
 
 @pointwise_dynamic(promotion_methods=[(0, "INT_TO_FLOAT")])
@@ -13,4 +12,4 @@ def atanh_func(x):
 
 
 def atanh(x):
-    return unary_autograd(x, "atanh", atanh_func)
+    return atanh_func(x.contiguous())

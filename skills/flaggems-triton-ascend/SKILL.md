@@ -68,6 +68,15 @@ python3 -m flaggems_triton_ascend_generator container --image <image> --case int
 - Use FlagGems naming, wrapper, promotion, and autograd conventions when the operator belongs to the standard library.
 - Preserve `source_nvidia.py` and the migration trace for review.
 
+## Performance loop (required for generation and optimization)
+
+Run in the selected NPU container with the plugin installed or its `src` on PYTHONPATH. For standalone out-of-place tensor forwards, `manifest.inputs` is one positional argument list. Put additional lists in `matrix.json` including all requested performance shapes. Preserve the original reference, dtype, seeds, tolerance and layouts across rounds.
+
+1. Run `python3 -m flaggems_triton_ascend_generator optimize CASE --output RUN --target 1.0`. Use the requested target and `--policy each_required_case` for per-case requirements. Pass `--evaluator PATH` to CANNBot's trusted `workflows/evaluate_performance.py` when installed. Never reuse a run directory.
+2. Inspect `summary.json`, the final `perf_result.json` and failing `worker.log` files. Baseline failure requires repair before tuning. Missing launch evidence blocks delivery. `verified` alone does not mean target reached.
+3. If below target, use the slowest measured group to select one structural change. When installed invoke `triton-latency-optimizer` on `best.py` with scan_from=1, exclude_points=[]; keep FlagGems public functions. Otherwise inspect indexing, host copies and tiling directly. Save a separate candidate and rationale. Run the same command with a fresh output and `--candidate FILE` for each retained contender against the original baseline. The CLI scans supported tile sizes automatically. Repeat until target, exhausted applicable changes, or two consecutive rounds without improvement; record the stop reason. Never relax correctness or substitute native operations.
+4. Revalidate the selected file through the requested registration and consumer gates. Report both reference and baseline ratios, exclusions, hashes and remaining regressions. For unsupported signatures use dedicated runtime gates, never report this forward trial as full integration evidence.
+
 ## Delivery rule
 
 The final response must link the generated Ascend kernel, reference, manifest, migration trace, validation report, and runtime evidence. A result with no hardware evidence is `blocked`, not `success`.
