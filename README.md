@@ -28,6 +28,17 @@ The Agent should create and preserve `source_nvidia.py`, generate `kernel.py`, w
 
 ## CLI Usage
 
+### CANNBot integration
+
+Install CANNBot `triton-op-generator` into the target project first, then install this Skill and the Python package. In the project run `python3 -m flaggems_triton_ascend_generator cannbot prepare` on the host. This materializes the installed skills locally under `.cannbot/flaggems-runtime` for bind mounts; keep these external assets out of git. Use Python 3.10+ with the knowledge project's dependencies and the same mounted project in the Ascend container. Set `CANNBOT_KNOWLEDGE_ROOT` for a non-default checkout.
+
+```bash
+python3 -m flaggems_triton_ascend_generator optimize CASE --no-scale --output RUN
+python3 -m flaggems_triton_ascend_generator cannbot loop --run RUN --platform a3
+```
+
+The [Agent workflow](skills/flaggems-triton-ascend/SKILL.md) consumes `request.json` and resumes with `--proposal FILE`. For unattended use `--proposer /absolute/executable` instead: it receives request and output JSON paths and must implement the same Skill protocol. The CLI does not include an LLM. A request awaiting a proposal is not completion. `--rounds` caps total trials of optimization points (default 50). Use a fresh RUN after completion. `scan`, `ir`, `sim` and `archive` can also run separately with `--run RUN`; scan needs `--platform`, diagnostics accept `--case-index` and simulator `--soc`. Local experience in `.cannbot/flaggems-experience` is retrieved by op/device. Runtime artifacts stay local.
+
 Inside the selected Ascend container, from the repo root:
 
 ```bash

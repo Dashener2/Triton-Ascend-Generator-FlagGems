@@ -42,7 +42,28 @@ def main(argv=None) -> None:
     tune.add_argument('--timeout', type=int, default=300)
     tune.add_argument('--no-scale', action='store_true')
     tune.add_argument('--device', type=int, default=0)
+    cb = sub.add_parser('cannbot', help='Prepare skills, inspect an optimized run or record evidence')
+    cb.add_argument('action', choices=['prepare', 'scan', 'step', 'ir', 'sim', 'archive', 'loop'])
+    cb.add_argument('--proposal', type=Path)
+    cb.add_argument('--proposer', type=Path)
+    cb.add_argument('--rounds', type=int, default=50)
+    cb.add_argument('--candidate', type=Path)
+    cb.add_argument('--reason')
+    cb.add_argument('--project', type=Path, default=Path.cwd())
+    cb.add_argument('--run', type=Path)
+    cb.add_argument('--platform', required=False, choices=['a2','a3','950'])
+    cb.add_argument('--soc')
+    cb.add_argument('--timeout', type=int, default=480)
+    cb.add_argument('--case-index', type=int)
+    cb.add_argument('--point', type=int, choices=range(1,34))
     args = parser.parse_args(argv)
+    if args.command == 'cannbot':
+        from .cannbot import execute
+        try:
+            execute(args)
+        except (ValueError, OSError, KeyError) as exc:
+            parser.error(str(exc))
+        return
     if args.command == 'optimize':
         from .optimize import optimize
         try:
